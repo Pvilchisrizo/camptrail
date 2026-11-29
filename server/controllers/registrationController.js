@@ -84,7 +84,7 @@ const getMyRegistrations = async (req, res) => {
     const registrations = await Registration.find({ parent: req.user._id })
       .populate("child", "firstName lastName")
       .populate("program", "title startDate endDate status")
-      .sort({ createAt: -1 }); //newest first
+      .sort({ createdAt: -1 }); //newest first
     res.json(registrations);
   } catch (error) {
     res.status(500).json({ message: error.message });

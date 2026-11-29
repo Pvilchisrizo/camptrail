@@ -50,7 +50,7 @@ const getMyFeed = async (req, res) => {
 
     res.json(updates);
   } catch (error) {
-    req.status(500).json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -59,7 +59,7 @@ const getProgramUpdates = async (req, res) => {
   try {
     const updates = await Update.find({ program: req.params.programId })
       .populate("author", "name")
-      .sort({ createAt: -1 });
+      .sort({ createdAt: -1 });
 
     res.json(updates);
   } catch (error) {
@@ -75,7 +75,7 @@ const deleteUpdate = async (req, res) => {
   try {
     const update = await Update.findByIdAndDelete(req.params.id);
     if (!update) {
-      return res.status(400).json({ message: "Update not found" });
+      return res.status(404).json({ message: "Update not found" });
     }
     res.json({ message: "Update deleted" });
   } catch (error) {

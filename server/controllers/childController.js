@@ -22,7 +22,7 @@ const createChild = async (req, res) => {
       birthDate,
       parent: req.user._id,
     });
-    res.status(201).json({ child });
+    res.status(201).json(child);
   } catch (error) {
     if (error.name === "ValidationError") {
       return res.status(400).json({ message: error.message });

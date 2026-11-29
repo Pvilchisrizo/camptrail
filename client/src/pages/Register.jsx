@@ -10,11 +10,13 @@ function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setMessage("");
 
     if (password.length < 8) {
       setError("Password must be at least 8 characters");
@@ -43,6 +45,11 @@ function Register() {
           </p>
         )}
 
+        {message && (
+          <p role="status" className="sucess">
+            {message}
+          </p>
+        )}
         <label htmlFor="name">Full name</label>
         <input
           id="name"
